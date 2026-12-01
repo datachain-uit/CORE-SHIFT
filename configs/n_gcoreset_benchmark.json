@@ -1,0 +1,15 @@
+{
+  "method_id": "n_gcoreset_benchmark",
+  "display_name": "GCoreSet",
+  "options": {},
+  "budget_ratios": [
+    0.005
+  ],
+  "selector_seeds": [
+    11,
+    29,
+    47,
+    71,
+    101
+  ]
+}

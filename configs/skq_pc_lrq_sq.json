@@ -1,0 +1,20 @@
+{
+  "method_id": "skq_pc_lrq_sq",
+  "display_name": "SKQ-PC, proportional + difficulty",
+  "options": {
+    "n_components": 256,
+    "max_cells_per_stratum": 128,
+    "query_alpha": 0.5,
+    "allocation_policy": "proportional"
+  },
+  "budget_ratios": [
+    0.005
+  ],
+  "selector_seeds": [
+    11,
+    29,
+    47,
+    71,
+    101
+  ]
+}

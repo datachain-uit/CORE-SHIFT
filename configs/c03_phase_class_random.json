@@ -1,0 +1,21 @@
+{
+  "method_id": "c03_phase_class_random",
+  "display_name": "Point-class stratified random",
+  "options": {
+    "allocation_policy": "proportional",
+    "allocation_floor": 20
+  },
+  "budget_ratios": [
+    0.005,
+    0.01,
+    0.02,
+    0.05
+  ],
+  "selector_seeds": [
+    11,
+    29,
+    47,
+    71,
+    101
+  ]
+}

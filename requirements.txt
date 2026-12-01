@@ -1,0 +1,11 @@
+# Python 3.13.2 is the measured experiment runtime.
+numpy==2.2.3
+scipy==1.15.2
+pandas==2.2.3
+scikit-learn==1.6.1
+joblib==1.4.2
+psutil==7.0.0
+xgboost==3.0.0
+pyarrow==20.0.0
+pytest>=8,<10
+-e .

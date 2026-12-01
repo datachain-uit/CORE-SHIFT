@@ -1,0 +1,30 @@
+{
+  "coretab": {
+    "url": "https://github.com/avivhadar33/coretab.git",
+    "commit": "74edad5129e0ada98d9f04150ab9ffdb6773c5fc"
+  },
+  "bdis": {
+    "url": "https://github.com/CQQXY161120/Instance-Selection.git",
+    "commit": "3a74b6ae06934c9c90cb5182a5a41b874988f208"
+  },
+  "tabular_data_distillation": {
+    "url": "https://github.com/corneliuflorea/Tabular-Data-Distillation.git",
+    "commit": "ea38d3c45e3f3e6dac06ea95826fd5768c4e47e1"
+  },
+  "moderate_ds": {
+    "url": "https://github.com/tmllab/2023_ICLR_Moderate-DS.git",
+    "commit": "7f64d319624aab981dab1604a1aa3d528eb82f76"
+  },
+  "ccs": {
+    "url": "https://github.com/haizhongzheng/Coverage-centric-coreset-selection.git",
+    "commit": "b37f166ace760e17f4d5baae17a828bdb88c6667"
+  },
+  "dataoob": {
+    "url": "https://github.com/ykwon0407/dataoob.git",
+    "commit": "5375f8087763a4125fd99948cd6eec76148e801a"
+  },
+  "goodpoints": {
+    "url": "https://github.com/microsoft/goodpoints.git",
+    "commit": "181b12ade5dd02a61b65ed5cb9444c916fa3135f"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "target_rows": [
+    13567,
+    13569
+  ],
+  "methods": [
+    "skq_pc_sqrt",
+    "c01_uniform_random",
+    "c02_stratified_random"
+  ],
+  "selector_seeds": [
+    11,
+    29,
+    47,
+    71,
+    101
+  ],
+  "native_bdis_is_not_trimmed": true
+}

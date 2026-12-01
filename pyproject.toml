@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "core-shift"
+version = "1.0.0"
+description = "A confirmatory framework for evaluating coreset selection under course shift"
+authors = [{name = "Thu Nguyen"}, {name = "Vy Nguyen"}, {name = "Quang Trinh"}]
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+  "numpy==2.2.3", "scipy==1.15.2", "pandas==2.2.3",
+  "scikit-learn==1.6.1", "joblib==1.4.2", "psutil==7.0.0",
+  "xgboost==3.0.0", "pyarrow==20.0.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+baselines = ["faiss-cpu==1.15.1", "torch>=2.2,<3", "Cython>=3,<4"]
+
+[project.scripts]
+core-shift = "core_shift.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["src"]

@@ -1,0 +1,52 @@
+{
+  "model_seed": 42,
+  "full_training_model_seeds": [
+    42,
+    43,
+    44
+  ],
+  "class_weight_policy": "natural",
+  "learners": {
+    "xgb": {
+      "max_depth": 6,
+      "learning_rate": 0.05,
+      "min_child_weight": 1,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "n_estimators": 1000,
+      "tree_method": "hist",
+      "device": "cpu"
+    },
+    "lr": {
+      "solver": "newton-cholesky",
+      "C": 0.1,
+      "tol": 0.0001,
+      "max_iter": 1000,
+      "standardize": true
+    }
+  },
+  "early_stopping": {
+    "enabled": true,
+    "source": "dev",
+    "phases": [
+      "P4"
+    ],
+    "patience": 50
+  },
+  "bootstrap": {
+    "n_boot": 2000,
+    "seed": 20261102,
+    "unit": "course_family_id",
+    "ci": 0.95
+  },
+  "noninferiority_margin": 0.01,
+  "alpha": 0.05,
+  "train_rows": 527624,
+  "hypotheses": {
+    "K1": "c01_uniform_random",
+    "K2": "c03_matched_skq_pc",
+    "K3": "a2_skq_pc_class_only",
+    "K4": "a4_skq_pc_uniform_weights",
+    "K5": "c00_full_train"
+  }
+}

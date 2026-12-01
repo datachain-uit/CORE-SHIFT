@@ -1,0 +1,4 @@
+reference,learner,budget_ratio,ec_mean_p1_p4,eligible_course_runs,course_runs_better_than_constant,share_better_than_constant,definition
+oracle_true_class_shares,,,0.06421558737462764,109,,,True class shares with training class-conditional quality means; not a universal lower bound
+constant_train_prior,,,0.10387242201552513,109,,,Training class prior with training class-conditional quality means
+skq_pc_sqrt,xgb,0.005,0.1014079355909239,109,56,0.5137614678899083,Per-run absolute errors averaged over observation points and fixed selector seeds; strict comparison with the constant predictor

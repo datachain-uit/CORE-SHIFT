@@ -1,0 +1,10 @@
+{
+  "method_id": "c00_full_train",
+  "display_name": "FullTrain-B",
+  "budget_ratio": 1.0,
+  "model_seeds": [
+    42,
+    43,
+    44
+  ]
+}

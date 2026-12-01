@@ -1,0 +1,15 @@
+{
+  "method_id": "b_dataoob_official",
+  "display_name": "Data-OOB",
+  "options": {},
+  "budget_ratios": [
+    0.005
+  ],
+  "selector_seeds": [
+    11,
+    29,
+    47,
+    71,
+    101
+  ]
+}

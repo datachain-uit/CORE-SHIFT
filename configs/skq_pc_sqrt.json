@@ -1,0 +1,24 @@
+{
+  "method_id": "skq_pc_sqrt",
+  "display_name": "SKQ-PC, square-root",
+  "options": {
+    "n_components": 256,
+    "max_cells_per_stratum": 128,
+    "allocation_policy": "sqrt_floor",
+    "allocation_floor": 20,
+    "bandwidth_multiplier": 1.0
+  },
+  "budget_ratios": [
+    0.005,
+    0.01,
+    0.02,
+    0.05
+  ],
+  "selector_seeds": [
+    11,
+    29,
+    47,
+    71,
+    101
+  ]
+}

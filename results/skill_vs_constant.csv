@@ -1,0 +1,17 @@
+evaluation,learner,endpoint,contrast,skill,lo,hi,ci_level,category,n_boot,seed,unit,n_families,n_enrollments,n_courses_EC,descriptive,full_training_value,constant_value
+full_test,xgb,log_loss,constant-minus-FullTrain-B,0.00043243587281649454,-0.07798457517597983,0.07104605596527584,0.95,indistinguishable from constant,2000,20261102,course_family_id,348,23975,109,True,0.5526109619637927,0.5530433978366194
+full_test,xgb,EC,constant-minus-FullTrain-B,-0.0019179615849963388,-0.008336041436238924,0.00454468783765609,0.95,indistinguishable from constant,2000,20261102,course_family_id,109,23975,109,True,0.10579038360052147,0.10387242201552513
+full_test,lr,log_loss,constant-minus-FullTrain-B,0.028297350017181366,2.569872838438241e-05,0.06182690677786991,0.95,positive skill,2000,20261102,course_family_id,348,23975,109,True,0.524746047819433,0.5530433978366194
+full_test,lr,EC,constant-minus-FullTrain-B,-0.0035913041103124432,-0.009140275432159917,0.0020789582219631485,0.95,indistinguishable from constant,2000,20261102,course_family_id,109,23975,109,True,0.10746372612583757,0.10387242201552513
+S1a,xgb,log_loss,constant-minus-FullTrain-B,-0.03160914904656065,-0.11980450040901865,0.06920386090847123,.95,indistinguishable from constant,2000,20261102,course_family_id,313,16323,80,True,,
+S1a,xgb,EC,constant-minus-FullTrain-B,0.0009488331249425247,-0.0068595443123746335,0.008779700811534058,.95,indistinguishable from constant,2000,20261102,course_family_id,80,16323,80,True,,
+S1b,xgb,log_loss,constant-minus-FullTrain-B,0.013951128949633351,-0.07514518203516189,0.09292626011179972,.95,indistinguishable from constant,2000,20261102,course_family_id,259,21867,94,True,,
+S1b,xgb,EC,constant-minus-FullTrain-B,0.0010312642069589956,-0.005995506213100858,0.008304036704140323,.95,indistinguishable from constant,2000,20261102,course_family_id,94,21867,94,True,,
+S1a,lr,log_loss,constant-minus-FullTrain-B,0.021775187879112368,-0.014264884052196516,0.06669807218525535,.95,indistinguishable from constant,2000,20261102,course_family_id,313,16323,80,True,,
+S1a,lr,EC,constant-minus-FullTrain-B,0.000276265869615433,-0.0064892752980425135,0.007376197663862236,.95,indistinguishable from constant,2000,20261102,course_family_id,80,16323,80,True,,
+S1b,lr,log_loss,constant-minus-FullTrain-B,0.0422361289453449,0.010050225519179059,0.07635176542043404,.95,positive skill,2000,20261102,course_family_id,259,21867,94,True,,
+S1b,lr,EC,constant-minus-FullTrain-B,-0.001204692685232725,-0.007049880866432855,0.0047538148906748475,.95,indistinguishable from constant,2000,20261102,course_family_id,94,21867,94,True,,
+R1,xgb,log_loss,constant-minus-FullTrain-B,0.16290991146798645,0.05551169428956019,0.2721525235641131,.95,positive skill,2000,20261102,course_family_id,1219,131906,455,True,,
+R1,xgb,EC,constant-minus-FullTrain-B,0.023609117051971593,0.019548397532013487,0.027625516691873287,.95,positive skill,2000,20261102,course_family_id,451,131906,455,True,,
+R1,lr,log_loss,constant-minus-FullTrain-B,0.14338299107570246,0.03212794821156492,0.24873183300814294,.95,positive skill,2000,20261102,course_family_id,1219,131906,455,True,,
+R1,lr,EC,constant-minus-FullTrain-B,0.019967463941025207,0.016271082246193874,0.023704511318837572,.95,positive skill,2000,20261102,course_family_id,451,131906,455,True,,

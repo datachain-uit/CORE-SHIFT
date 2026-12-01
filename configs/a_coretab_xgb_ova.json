@@ -1,0 +1,15 @@
+{
+  "method_id": "a_coretab_xgb_ova",
+  "display_name": "CoreTab",
+  "options": {},
+  "budget_ratios": [
+    0.005
+  ],
+  "selector_seeds": [
+    11,
+    29,
+    47,
+    71,
+    101
+  ]
+}

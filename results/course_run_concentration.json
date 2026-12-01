@@ -1,0 +1,8 @@
+{
+  "split": "test",
+  "n_course_runs": 351,
+  "n_enrollments": 23975,
+  "largest_run_enrollment_share": 0.1778102189781022,
+  "effective_course_runs": 21.627283706798014,
+  "effective_run_definition": "1 / sum(s_c ** 2), where s_c is a run share of all test enrollments"
+}
