@@ -5,7 +5,7 @@ from ..artifacts import stable_hash
 
 def lr_onehot_views(data: dict, min_frequency: int=20) -> tuple[dict, dict]:
     contract = data.get('feature_contract') or {}
-    if contract.get('feature_view') != 'cd3':
+    if contract.get('feature_view') != 'core_shift':
         raise ValueError('The LR encoder requires prepared tabular features')
     columns = list(contract['learner_columns'])
     gender_index = columns.index('gender')

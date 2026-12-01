@@ -189,8 +189,8 @@ COMMENT_FEATURES = ('comment_count', 'unique_commented_resource_count', 'avg_com
 STATIC_FEATURES = ('gender', 'year_of_birth', 'age_at_enroll', 'resource_count', 'video_counts', 'ex_counts', 'teacher_count', 'teacher_bio_coverage', 'teacher_avg_bio_length_chars', 'teacher_org_count', 'school_count', 'school_bio_coverage', 'school_avg_bio_length_chars', 'school_motto_coverage', 'school_avg_motto_length_chars')
 CANDIDATES = VIDEO_FEATURES + PROBLEM_FEATURES + COMMENT_FEATURES + STATIC_FEATURES
 LABEL_PROXY_RE = re.compile('(?:^cq_label_|^(?:coelo|afelo|acelo|triad_distance)_|^cq_(?:distance|proximity|score_g)|(?:catalog_)?coverage$|_coverage$|score_fraction|correct_ratio|watch_ratio|video_ratio|problem_ratio|scaled_watch|watch_count_scaled|scaled_attempts)', re.I)
-CD3_EXCLUDED = {'year_of_birth', 'age_at_enroll', 'most_common_day'}
-CD3_SHARED_PROXY = {'video_counts'}
+EXCLUDED_FEATURES = {'year_of_birth', 'age_at_enroll', 'most_common_day'}
+SHARED_PROXY_FEATURES = {'video_counts'}
 CATEGORICAL = ('gender',)
 CHANNELS = ('phase_fraction',)
 
@@ -208,7 +208,7 @@ def raw_early_columns(frame: pd.DataFrame) -> dict:
     names = []
     for c in CANDIDATES:
         names += ['most_common_hour_sin', 'most_common_hour_cos'] if c == 'most_common_hour' else [c]
-    keep = [c for c in names if c in frame and c not in CD3_EXCLUDED and (c not in CD3_SHARED_PROXY) and (not LABEL_PROXY_RE.search(_wide_name(c)))]
+    keep = [c for c in names if c in frame and c not in EXCLUDED_FEATURES and (c not in SHARED_PROXY_FEATURES) and (not LABEL_PROXY_RE.search(_wide_name(c)))]
     selector = [c for c in keep if c not in CATEGORICAL]
     learner = selector + [c for c in CATEGORICAL + CHANNELS if c in frame]
     return {'learner': learner, 'selector': selector}

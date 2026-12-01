@@ -2,7 +2,7 @@
 from __future__ import annotations
 import pandas as pd
 import pytest
-from core_shift.training.course_metrics import class_conditional_means, class_prevalence, cq_endpoints, prior_correct_predictions, prior_correct_probabilities, validate_private_predictions
+from core_shift.training.course_metrics import class_conditional_means, class_prevalence, course_level_endpoints, prior_correct_predictions, prior_correct_probabilities, validate_private_predictions
 
 def _predictions() -> pd.DataFrame:
     rows = []
@@ -16,14 +16,14 @@ def test_private_prediction_schema_and_two_level_endpoints() -> None:
     predictions = _predictions()
     assert validate_private_predictions(predictions)['row_level_visibility'] == 'private_only'
     mu = {'E': 0.1, 'G': 0.3, 'A': 0.55}
-    result = cq_endpoints(predictions, mu, n_min=2)
+    result = course_level_endpoints(predictions, mu, n_min=2)
     assert result['ul_mean_p1_p4'] == pytest.approx(1.0)
     assert result['ul_p1_secondary'] == pytest.approx(1.0)
     assert result['ec_mean_p1_p4'] is not None
     assert result['ec_missing_phase_count'] == 0
 
 def test_n_min_can_make_ec_missing_but_not_zero() -> None:
-    result = cq_endpoints(_predictions(), {'E': 0.1, 'G': 0.3, 'A': 0.55}, n_min=3)
+    result = course_level_endpoints(_predictions(), {'E': 0.1, 'G': 0.3, 'A': 0.55}, n_min=3)
     assert result['ec_mean_p1_p4'] is None
     assert result['ec_missing_phase_count'] == 4
 
@@ -45,7 +45,7 @@ def test_integer_prediction_labels_are_normalized_for_ul() -> None:
     mapping = {'E': 0, 'G': 1, 'A': 2}
     predictions['y_true'] = predictions['y_true'].map(mapping)
     predictions['y_pred'] = predictions['y_pred'].map(mapping)
-    result = cq_endpoints(predictions, {'E': 0.1, 'G': 0.3, 'A': 0.55}, n_min=2)
+    result = course_level_endpoints(predictions, {'E': 0.1, 'G': 0.3, 'A': 0.55}, n_min=2)
     assert result['ul_mean_p1_p4'] == pytest.approx(1.0)
 
 def test_a8_prior_correction_is_identity_for_equal_priors() -> None:

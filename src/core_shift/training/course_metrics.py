@@ -95,7 +95,7 @@ def course_estimates(predictions: pd.DataFrame, mu: dict[str, float], *, mode: L
     prevalence['Y_hat'] = quality_class(prevalence['Q_hat'].to_numpy())
     return prevalence
 
-def cq_endpoints(predictions: pd.DataFrame, mu: dict[str, float], *, n_min: int, mode: Literal['pcc', 'cc']='pcc') -> dict[str, Any]:
+def course_level_endpoints(predictions: pd.DataFrame, mu: dict[str, float], *, n_min: int, mode: Literal['pcc', 'cc']='pcc') -> dict[str, Any]:
     validate_private_predictions(predictions)
     if n_min <= 0:
         raise ValueError('n_min must be positive and fixed before evaluation')

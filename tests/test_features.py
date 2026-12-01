@@ -139,7 +139,7 @@ def test_views_share_one_v1_matrix(table):
     held = EarlyFeatureViews().fit(frame, drop=['avg_positive_score']).transform(frame)
     assert 'avg_positive_score' not in held['learner'] and held['selector'].shape[1] == 73
 
-def test_category_codes_follow_cd3():
+def test_category_codes_follow_feature_contract():
     train = pd.DataFrame({'gender': [2, 1, None, 2]})
     maps = fit_category_maps(train)
     assert maps['gender'] == {'2': 1, '1': 2, '<MISSING>': 3}
@@ -171,7 +171,7 @@ def test_v1_static_columns_use_one_row_per_enrollment():
     assert prep.center['segment_duration_std'] == pytest.approx(pooled.center_[0])
     assert prep.scale['segment_duration_std'] == pytest.approx(pooled.scale_[0])
 
-def test_edge_cases_from_cd3_semantics():
+def test_feature_views_preserve_category_and_count_edge_cases():
     spine, video, problem, comment, *context = _data()
     spine2 = pd.concat([spine, spine[spine.enrollment_id.eq('e1')].assign(enrollment_id='e1x')], ignore_index=True)
     comment2 = pd.concat([comment, comment.assign(enrollment_id='e1x')])

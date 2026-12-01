@@ -20,7 +20,7 @@ def artificial_split(path,split,seed):
     X=rng.normal(size=(n*4,6))
     X[:,0]=np.repeat(np.arange(n)%2+1,4)
     X[:,1]+=y
-    contract={'feature_view':'cd3','learner_columns':['gender','a','b','c','d','e'],
+    contract={'feature_view':'core_shift','learner_columns':['gender','a','b','c','d','e'],
               'selector_columns':['a','b','c','d','e'],'gender_missing_code':3}
     np.savez_compressed(path,X_learner=X,X_selector=X[:,1:],y=y,
         q=np.choose(y,[.1,.3,.7]),phase=np.tile(['P1','P2','P3','P4'],n),

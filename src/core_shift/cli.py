@@ -23,7 +23,7 @@ from .methods.proposed.query_losses import make_oof_query_losses
 from .methods.registry import build_selector
 from .methods.result import SelectionResult
 from .statistics import family_bootstrap_delta
-from .training.course_metrics import cq_endpoints
+from .training.course_metrics import course_level_endpoints
 from .training.evaluator import fit_selection_learner
 
 PHASES = ('P1', 'P2', 'P3', 'P4')
@@ -204,7 +204,7 @@ def evaluate(args):
         'course_root_id':data['course_family_id'],'learner_id':data['enrollment_id'],
         'phase':data['phase'],'q_true':data['q'],'y_true':data['y'],
         'y_pred':adjusted.argmax(axis=1),'p_E':adjusted[:,0],'p_G':adjusted[:,1],'p_A':adjusted[:,2]})
-    score['course_error'] = cq_endpoints(frame,saved['mu'],n_min=30)
+    score['course_error'] = course_level_endpoints(frame,saved['mu'],n_min=30)
     write_json(args.output,score)
     if args.losses:
         eps=np.finfo(np.float64).eps

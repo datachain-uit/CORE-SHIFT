@@ -18,11 +18,11 @@ def resolve_ablation_options(method_id: str, table: dict[str, dict]) -> dict:
     own = dict(table.get(method_id, {}))
     source = own.get('source_method')
     if source not in SOURCES:
-        raise ValueError('CQ ablation requires an explicit specified source_method')
+        raise ValueError('Component control requires an explicit specified source_method')
     if set(own) != {'source_method'}:
-        raise ValueError('CQ ablation accepts only source_method; edit the source config explicitly')
+        raise ValueError('Component control accepts only source_method; edit the source config explicitly')
     if source not in table:
-        raise ValueError('CQ ablation source options must be declared in method_options')
+        raise ValueError('Component control source options must be declared in method_options')
     if method_id == A3_SQRT and source != 'skq_pc_sqrt':
         raise ValueError('Random-within-cell control requires the square-root source')
     return {**table[source], 'source_method': source}
@@ -62,7 +62,7 @@ def derive_phase_class_selection(method_id: str, source: SelectionResult, y: np.
     y = np.asarray(y)
     requested = exact_budget_size(len(y), budget_ratio)
     if method_id not in {A4, C03_MATCHED}:
-        raise ValueError('Unknown derived CQ method')
+        raise ValueError('Unknown component control method')
     if source.status != 'success' or source.method_id not in SOURCES:
         return SelectionResult.failure(method_id, 'blocked', requested, 'Requires successful declared SKQ-PC candidate selection')
     if phases is None or np.asarray(phases).shape != y.shape:
@@ -82,7 +82,7 @@ def derive_phase_class_selection(method_id: str, source: SelectionResult, y: np.
         parts = []
         for group, quota in enumerate(quotas):
             if resource_guard is not None:
-                resource_guard.check('cq_c03_matched')
+                resource_guard.check('c03_matched_skq_pc')
             parts.append(rng.choice(np.flatnonzero(inverse == group), size=int(quota), replace=False))
         indices = np.concatenate(parts).astype(np.int64)
         indices = indices[rng.permutation(len(indices))]
@@ -90,7 +90,7 @@ def derive_phase_class_selection(method_id: str, source: SelectionResult, y: np.
     weights = population[inverse[indices]] / quotas[inverse[indices]]
     realized_mass = np.bincount(inverse[indices], weights=weights, minlength=len(keys))
     if not np.allclose(realized_mass, population, rtol=1e-10, atol=1e-08):
-        raise RuntimeError('Derived CQ selection violated phase-class mass')
+        raise RuntimeError('Component control selection violated phase-class mass')
     elapsed = time.perf_counter() - started
     source_seconds = float(source.timings.get('total', source.timings.get('select', 0.0)))
     return SelectionResult(indices, weights, requested, requested, 'exact_total', method_id, diagnostics={'ablation_id': 'A4' if method_id == A4 else 'C03_matched', 'source_method': source.method_id, 'same_indices': bool(np.array_equal(indices, source.indices)), 'source_quota_matched': True, 'source_selection_cost_shared': True, 'strata': keys.tolist(), 'stratum_capacities': population.tolist(), 'stratum_quotas': quotas.tolist(), 'allocation_policy': source.diagnostics.get('allocation_policy'), 'allocation_floor': source.diagnostics.get('allocation_floor'), 'stratum_mass_error_max': float(np.max(np.abs(realized_mass - population))), 'qp_applied_in_derived_step': False, 'source_qp_cost_already_incurred': True, 'timing_interpretation': 'utility_ablation_with_source_dependency_not_a_qp_free_selector_speed_measurement', 'passes_over_train': float(source.diagnostics.get('passes_over_train', 0.0)) + 1.0, 'passes_over_train_kind': 'lower_bound', 'passes_over_train_definition': 'Source lower bound plus one logical phase-class metadata grouping; not a physical feature-pass count'}, timings={'source_selection': source_seconds, 'derived_step': elapsed, 'total': source_seconds + elapsed})

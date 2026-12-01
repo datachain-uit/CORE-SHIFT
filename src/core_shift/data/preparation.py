@@ -56,7 +56,7 @@ def prepare_views(train,dev,test,output):
     parameters={'center':views.v1.center,'scale':views.v1.scale,
                 'log_columns':views.v1.log_columns,'category_maps':views.maps,
                 'excluded_features':excluded}
-    contract={'feature_view':'cd3','learner_columns':views.cols['learner'],
+    contract={'feature_view':'core_shift','learner_columns':views.cols['learner'],
               'selector_columns':views.cols['selector'],
               'gender_missing_code':views.maps.get('gender',{}).get('<MISSING>'),
               'preprocessing_hash':stable_hash(parameters)}
